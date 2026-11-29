@@ -132,7 +132,7 @@ export default function HomeScreen() {
         }
         renderItem={({ item }) => (
           <View className="px-5">
-            <PropertyCard property={item} />
+            <PropertyCard property={item} showSave />
           </View>
         )}
         ListEmptyComponent={
