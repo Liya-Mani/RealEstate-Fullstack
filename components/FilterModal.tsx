@@ -28,10 +28,10 @@ const BEDS = [
 ];
 
 const PRICE_PRESETS = [
-  { label: "Under ₹50L", min: null, max: 5000000 },
-  { label: "₹50L – ₹1Cr", min: 5000000, max: 10000000 },
-  { label: "₹1Cr – ₹2Cr", min: 10000000, max: 20000000 },
-  { label: "Above ₹2Cr", min: 20000000, max: null },
+  { label: "Under R1M", min: null, max: 1000000 },
+  { label: "R1M – R2.5M", min: 1000000, max: 2500000 },
+  { label: "R2.5M – R5M", min: 2500000, max: 5000000 },
+  { label: "Above R5M", min: 5000000, max: null },
 ];
 
 const chip = (active: boolean) =>
@@ -186,7 +186,7 @@ export default function FilterModal({
                   className="flex-row items-center bg-white rounded-2xl px-3 border border-gray-200"
                   style={shadow}
                 >
-                  <Text className="text-gray-400 text-sm mr-1">₹</Text>
+                  <Text className="text-gray-400 text-sm mr-1">R</Text>
                   <TextInput
                     className="flex-1 py-3 text-gray-800"
                     placeholder={placeholder}
