@@ -1,0 +1,553 @@
+{
+  "nodes": [
+    {
+      "id": "agents_expo_react_native_mobile_application",
+      "label": "Expo/React Native Mobile Application",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "agents_mobile_first_performance_cross_platform_priorities",
+      "label": "Mobile-First, Performance, and Cross-Platform Priorities",
+      "file_type": "rationale",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Prioritize mobile-first patterns, performance, and cross-platform compatibility for this Expo/React Native application."
+    },
+    {
+      "id": "agents_expo_package_version_check",
+      "label": "Expo Package Version Check in package.json",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "agents_expo_versioned_documentation_workflow",
+      "label": "Expo Versioned Documentation Workflow",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Expo ships breaking changes every SDK release and remembered APIs are likely renamed, moved, or removed, so versioned docs must be fetched before writing Expo/EAS/React Native code instead of relying on training data."
+    },
+    {
+      "id": "agents_expo_llms_txt_documentation_index",
+      "label": "Expo llms.txt Documentation Index",
+      "file_type": "document",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "source_url": "https://docs.expo.dev/llms.txt",
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "agents_expo_cli_package_management_commands",
+      "label": "Expo CLI Package Management and Maintenance Commands",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Always use expo install instead of npm/yarn/pnpm/bun add because it resolves SDK-compatible versions; expo-doctor diagnoses dependency/config issues and expo install --fix repairs incompatible versions."
+    },
+    {
+      "id": "agents_bun_bunx_package_runner_preference",
+      "label": "Bun bunx Package Runner Preference",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Use bunx instead of npx when the project uses Bun (bun.lock present), including bunx eas-cli for EAS commands."
+    },
+    {
+      "id": "agents_lint_and_typecheck_completion_gate",
+      "label": "Lint and Typecheck Completion Gate",
+      "file_type": "rationale",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Run lint (npx expo lint) and typecheck (npx tsc --noEmit) before declaring any task done."
+    },
+    {
+      "id": "agents_expo_router_navigation",
+      "label": "Expo Router Navigation",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "source_url": "https://docs.expo.dev/router/introduction.md",
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "agents_src_app_routes_and_layouts",
+      "label": "src/app Routes and _layout Navigators",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Every file in src/app is a screen and _layout.tsx files define navigators; keep non-route code (components, hooks, utils) outside src/app, and import Link, router, and useLocalSearchParams from expo-router."
+    },
+    {
+      "id": "agents_eas_build_submit_and_ota_updates",
+      "label": "EAS Build, Submit, and Over-the-Air Updates",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "source_url": "https://docs.expo.dev/eas/index.md",
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Use EAS cloud services (eas build, eas submit, eas update) to build, sign, submit, and ship OTA updates with no local Xcode or Android Studio required."
+    },
+    {
+      "id": "agents_continuous_native_generation",
+      "label": "Continuous Native Generation (CNG)",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "If ios/ and android/ do not exist they are generated, so never create or edit them by hand; configure native behavior in app.json and config plugins instead."
+    },
+    {
+      "id": "agents_app_json_and_config_plugins",
+      "label": "app.json and Config Plugins Native Configuration",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "agents_expo_go_development_build_requirement",
+      "label": "Expo Go Bundled Modules and Development Build Requirement",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Expo Go only includes bundled native modules, so after adding a library with native code the app needs a development build (expo run:ios|android locally or eas build --profile development)."
+    },
+    {
+      "id": "agents_recommended_expo_modules_preference",
+      "label": "Recommended Expo Modules Preference",
+      "file_type": "rationale",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "source_url": "https://docs.expo.dev/versions/latest/index.md",
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Prefer recommended Expo modules over third-party libraries and check available skills before adding dependencies."
+    },
+    {
+      "id": "readme_realestate_fullstack_project",
+      "label": "RealEstate-Fullstack",
+      "file_type": "document",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "assets_android_icon_background_light_blue_construction_grid",
+      "label": "Android Icon Background Light Blue Construction Grid",
+      "file_type": "image",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\assets\\android-icon-background.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "assets_android_icon_foreground_blue_chevron_mark",
+      "label": "Android Icon Foreground Blue Chevron Mark",
+      "file_type": "image",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\assets\\android-icon-foreground.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "assets_android_icon_monochrome_grey_chevron_mark",
+      "label": "Android Icon Monochrome Grey Chevron Mark",
+      "file_type": "image",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\assets\\android-icon-monochrome.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "assets_favicon_blue_chevron_mark",
+      "label": "Favicon Blue Chevron Mark",
+      "file_type": "image",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\assets\\favicon.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "assets_icon_blue_chevron_with_construction_grid",
+      "label": "App Icon Blue Chevron With Construction Grid",
+      "file_type": "image",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\assets\\icon.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "assets_kribb_dark_wordmark",
+      "label": "Dark Kribb Wordmark With Roof Outline",
+      "file_type": "image",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\assets\\kribb.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "assets_splash_icon_white_grid_concentric_circles",
+      "label": "Splash Icon White Grid And Concentric Circles",
+      "file_type": "image",
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\assets\\splash-icon.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "agents_mobile_first_performance_cross_platform_priorities",
+      "target": "agents_expo_react_native_mobile_application",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "agents_expo_package_version_check",
+      "target": "agents_expo_versioned_documentation_workflow",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "agents_expo_versioned_documentation_workflow",
+      "target": "agents_expo_llms_txt_documentation_index",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "agents_expo_versioned_documentation_workflow",
+      "target": "agents_expo_react_native_mobile_application",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "agents_bun_bunx_package_runner_preference",
+      "target": "agents_expo_cli_package_management_commands",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "agents_bun_bunx_package_runner_preference",
+      "target": "agents_eas_build_submit_and_ota_updates",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "agents_lint_and_typecheck_completion_gate",
+      "target": "agents_expo_cli_package_management_commands",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "agents_expo_router_navigation",
+      "target": "agents_src_app_routes_and_layouts",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "agents_expo_router_navigation",
+      "target": "agents_expo_react_native_mobile_application",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "agents_eas_build_submit_and_ota_updates",
+      "target": "agents_expo_react_native_mobile_application",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "agents_continuous_native_generation",
+      "target": "agents_app_json_and_config_plugins",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "agents_expo_go_development_build_requirement",
+      "target": "agents_eas_build_submit_and_ota_updates",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "agents_recommended_expo_modules_preference",
+      "target": "agents_expo_react_native_mobile_application",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "agents_recommended_expo_modules_preference",
+      "target": "agents_expo_cli_package_management_commands",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_realestate_fullstack_project",
+      "target": "agents_expo_react_native_mobile_application",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "assets_icon_blue_chevron_with_construction_grid",
+      "target": "assets_android_icon_background_light_blue_construction_grid",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\assets\\icon.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "assets_icon_blue_chevron_with_construction_grid",
+      "target": "assets_android_icon_foreground_blue_chevron_mark",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\assets\\icon.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "assets_android_icon_foreground_blue_chevron_mark",
+      "target": "assets_android_icon_monochrome_grey_chevron_mark",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\assets\\android-icon-foreground.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "assets_android_icon_foreground_blue_chevron_mark",
+      "target": "assets_favicon_blue_chevron_mark",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\assets\\android-icon-foreground.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "assets_android_icon_background_light_blue_construction_grid",
+      "target": "assets_splash_icon_white_grid_concentric_circles",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\assets\\android-icon-background.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "assets_kribb_dark_wordmark",
+      "target": "assets_icon_blue_chevron_with_construction_grid",
+      "relation": "conceptually_related_to",
+      "confidence": "AMBIGUOUS",
+      "confidence_score": 0.3,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\assets\\kribb.png",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "expo_sdk_aware_development_workflow",
+      "label": "Expo SDK-Aware Development Workflow",
+      "nodes": [
+        "agents_expo_package_version_check",
+        "agents_expo_versioned_documentation_workflow",
+        "agents_expo_llms_txt_documentation_index",
+        "agents_expo_cli_package_management_commands",
+        "agents_bun_bunx_package_runner_preference",
+        "agents_lint_and_typecheck_completion_gate"
+      ],
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md"
+    },
+    {
+      "id": "eas_and_native_build_configuration",
+      "label": "EAS and Native Build Configuration via CNG/app.json",
+      "nodes": [
+        "agents_eas_build_submit_and_ota_updates",
+        "agents_continuous_native_generation",
+        "agents_app_json_and_config_plugins",
+        "agents_expo_go_development_build_requirement"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md"
+    },
+    {
+      "id": "expo_router_navigation_pattern",
+      "label": "Expo Router File-Based Navigation Pattern",
+      "nodes": [
+        "agents_expo_router_navigation",
+        "agents_src_app_routes_and_layouts",
+        "agents_expo_react_native_mobile_application"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\AGENTS.md"
+    },
+    {
+      "id": "android_adaptive_icon_layers",
+      "label": "Android Adaptive Icon Layers",
+      "nodes": [
+        "assets_android_icon_background_light_blue_construction_grid",
+        "assets_android_icon_foreground_blue_chevron_mark",
+        "assets_android_icon_monochrome_grey_chevron_mark"
+      ],
+      "relation": "form",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\assets\\android-icon-background.png"
+    },
+    {
+      "id": "chevron_brand_mark_variants",
+      "label": "Chevron Brand Mark Variants",
+      "nodes": [
+        "assets_android_icon_foreground_blue_chevron_mark",
+        "assets_android_icon_monochrome_grey_chevron_mark",
+        "assets_favicon_blue_chevron_mark",
+        "assets_icon_blue_chevron_with_construction_grid"
+      ],
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Users\\Liyathandwa\\Documents\\GitHub\\RealEstate-Fullstack\\assets\\icon.png"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

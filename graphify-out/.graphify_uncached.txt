@@ -1,0 +1,9 @@
+C:\Users\Liyathandwa\Documents\GitHub\RealEstate-Fullstack\AGENTS.md
+C:\Users\Liyathandwa\Documents\GitHub\RealEstate-Fullstack\README.md
+C:\Users\Liyathandwa\Documents\GitHub\RealEstate-Fullstack\assets\android-icon-background.png
+C:\Users\Liyathandwa\Documents\GitHub\RealEstate-Fullstack\assets\android-icon-foreground.png
+C:\Users\Liyathandwa\Documents\GitHub\RealEstate-Fullstack\assets\android-icon-monochrome.png
+C:\Users\Liyathandwa\Documents\GitHub\RealEstate-Fullstack\assets\favicon.png
+C:\Users\Liyathandwa\Documents\GitHub\RealEstate-Fullstack\assets\icon.png
+C:\Users\Liyathandwa\Documents\GitHub\RealEstate-Fullstack\assets\kribb.png
+C:\Users\Liyathandwa\Documents\GitHub\RealEstate-Fullstack\assets\splash-icon.png
