@@ -161,7 +161,7 @@ export default function FilterModal({
 
           {/* Price Range */}
           <Text className="text-base font-bold text-gray-800 mb-3">
-            Price Range (₹)
+y            Price Range (R)
           </Text>
           <View className="flex-row gap-3 mb-3">
             {[

@@ -27,7 +27,7 @@ import { formatPrice } from "../../../lib/utils";
 import { useSupabase } from "../../../hooks/useSupabase";
 
 const { width } = Dimensions.get("window");
-const ADMIN_PHONE = "919999999999"; // replace with your WhatsApp number
+const ADMIN_PHONE = "27824011283"; // WhatsApp number in international format (no +)
 
 export default function PropertyDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();

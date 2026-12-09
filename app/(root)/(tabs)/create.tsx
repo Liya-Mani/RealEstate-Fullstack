@@ -185,11 +185,11 @@ export default function CreatePropertyScreen() {
 
     const priceNum = Number(form.price);
     if (isNaN(priceNum) || priceNum < MIN_PRICE)
-      return Alert.alert("Validation", "Price must be greater than ₹0.");
+      return Alert.alert("Validation", "Price must be greater than R0.");
     if (priceNum > MAX_PRICE)
       return Alert.alert(
         "Validation",
-        `Price cannot exceed ₹${MAX_PRICE.toLocaleString("en-IN")}.`
+        `Price cannot exceed R${MAX_PRICE.toLocaleString("en-ZA")}.`
       );
 
     if (!form.address.trim())
@@ -380,7 +380,7 @@ export default function CreatePropertyScreen() {
             <Text className={labelClass}>Title</Text>
             <TextInput
               className={inputClass}
-              placeholder="e.g. Modern 3BHK in Bandra"
+              placeholder="e.g. Modern 3-bed in Sea Point"
               placeholderTextColor="#9CA3AF"
               value={form.title}
               onChangeText={(v) => updateForm({ title: v })}
@@ -402,7 +402,7 @@ export default function CreatePropertyScreen() {
 
           {/* Price */}
           <View className={sectionClass}>
-            <Text className={labelClass}>Price (₹)</Text>
+            <Text className={labelClass}>Price (R)</Text>
             <TextInput
               className={inputClass}
               placeholder="e.g. 5000000"
@@ -412,7 +412,7 @@ export default function CreatePropertyScreen() {
               keyboardType="numeric"
             />
             <Text className="text-xs text-gray-400 mt-1.5 ml-1">
-              Valid range: ₹1 – ₹{MAX_PRICE.toLocaleString("en-IN")}
+              Valid range: R1 – R{MAX_PRICE.toLocaleString("en-ZA")}
             </Text>
           </View>
 
@@ -484,7 +484,7 @@ export default function CreatePropertyScreen() {
             <Text className={labelClass}>City</Text>
             <TextInput
               className={inputClass}
-              placeholder="e.g. Mumbai"
+              placeholder="e.g. Cape Town"
               placeholderTextColor="#9CA3AF"
               value={form.city}
               onChangeText={(v) => updateForm({ city: v })}
