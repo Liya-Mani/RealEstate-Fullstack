@@ -7,12 +7,12 @@ import {
   ActivityIndicator,
   Alert,
   Image,
-  Linking,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import MenuItem from "../../../components/MenuItem";
 import { ProfileSkeleton } from "../../../components/Skeleton";
 
 export default function ProfileScreen() {
@@ -130,16 +130,7 @@ export default function ProfileScreen() {
         <MenuItem
           icon="settings-outline"
           label="Settings"
-          onPress={() => Alert.alert("Coming Soon", "Settings coming soon!")}
-        />
-        <MenuItem
-          icon="help-circle-outline"
-          label="Help & Support"
-          onPress={() =>
-            Linking.openURL(
-              "mailto:liyathandwamani68@gmail.com?subject=Help%20%26%20Support%20-%20Kribb%20App"
-            )
-          }
+          onPress={() => router.push("/(root)/settings")}
         />
       </View>
 
@@ -154,28 +145,5 @@ export default function ProfileScreen() {
         </TouchableOpacity>
       </View>
     </SafeAreaView>
-  );
-}
-
-function MenuItem({
-  icon,
-  label,
-  onPress,
-}: {
-  icon: keyof typeof Ionicons.glyphMap;
-  label: string;
-  onPress?: () => void;
-}) {
-  return (
-    <TouchableOpacity
-      onPress={onPress}
-      className="flex-row items-center gap-4 bg-gray-50 px-4 py-4 rounded-2xl"
-    >
-      <Ionicons name={icon} size={22} color="#6B7280" />
-      <Text className="flex-1 text-gray-700 font-medium text-base">
-        {label}
-      </Text>
-      <Ionicons name="chevron-forward" size={18} color="#D1D5DB" />
-    </TouchableOpacity>
   );
 }
