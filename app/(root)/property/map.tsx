@@ -28,7 +28,7 @@ export default function MapScreen() {
       <View className="flex-row items-center justify-between px-4 py-3 border-b border-gray-100">
         <TouchableOpacity
           onPress={() => router.back()}
-          className="w-9 h-9 items-center justify-center rounded-full bg-gray-100"
+          className="w-11 h-11 items-center justify-center rounded-full bg-gray-100"
         >
           <Ionicons name="arrow-back" size={20} color="#111827" />
         </TouchableOpacity>

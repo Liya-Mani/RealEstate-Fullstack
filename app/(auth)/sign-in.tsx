@@ -113,13 +113,13 @@ export default function SignInScreen() {
         </TouchableOpacity>
 
         <TouchableOpacity
-          onPress={() => signIn.mfa.sendEmailCode()}
+          onPress={() => signIn.mfa.sendEmailCode()} hitSlop={10}
           className="py-2 mb-2"
         >
           <Text className="text-blue-600">I need a new code</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => signIn.reset()} className="py-2">
+        <TouchableOpacity onPress={() => signIn.reset()} hitSlop={10} className="py-2">
           <Text className="text-blue-600">Start over</Text>
         </TouchableOpacity>
       </View>

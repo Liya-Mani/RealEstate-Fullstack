@@ -181,7 +181,7 @@ export default function PropertyDetailScreen() {
             <View className="flex-row items-center justify-between px-4 pt-2">
               <TouchableOpacity
                 onPress={() => router.back()}
-                className="w-10 h-10 bg-white rounded-full items-center justify-center"
+                className="w-11 h-11 bg-white rounded-full items-center justify-center"
                 style={{ elevation: 3 }}
               >
                 <Ionicons name="arrow-back" size={20} color="#111827" />
@@ -189,7 +189,7 @@ export default function PropertyDetailScreen() {
               <TouchableOpacity
                 onPress={toggleSave}
                 disabled={saveLoading}
-                className="w-10 h-10 bg-white rounded-full items-center justify-center"
+                className="w-11 h-11 bg-white rounded-full items-center justify-center"
                 style={{ elevation: 3 }}
               >
                 <Ionicons
@@ -264,7 +264,7 @@ export default function PropertyDetailScreen() {
             {displayDesc}
           </Text>
           {isLongDesc && (
-            <TouchableOpacity onPress={() => setExpanded(!expanded)}>
+            <TouchableOpacity onPress={() => setExpanded(!expanded)} hitSlop={10}>
               <Text className="text-blue-600 text-sm font-medium mb-5">
                 {expanded ? "Show less" : "Read more"}
               </Text>

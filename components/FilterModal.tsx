@@ -99,11 +99,11 @@ export default function FilterModal({
       <View className="flex-1 bg-gray-50">
         {/* Header */}
         <View className="flex-row items-center justify-between px-5 pt-6 pb-4 bg-white border-b border-gray-100">
-          <TouchableOpacity onPress={onClose} className="p-1">
+          <TouchableOpacity onPress={onClose} className="p-1" hitSlop={12}>
             <Ionicons name="close" size={22} color="#374151" />
           </TouchableOpacity>
           <Text className="text-lg font-bold text-gray-900">Filters</Text>
-          <TouchableOpacity onPress={handleReset}>
+          <TouchableOpacity onPress={handleReset} hitSlop={12}>
             <Text className="text-blue-600 font-semibold text-sm">Reset</Text>
           </TouchableOpacity>
         </View>
@@ -121,7 +121,7 @@ export default function FilterModal({
             {TYPES.map((item) => (
               <TouchableOpacity
                 key={String(item.value)}
-                onPress={() => setType(item.value)}
+                onPress={() => setType(item.value)} hitSlop={6}
                 className={chip(type === item.value)}
                 style={shadow}
               >
@@ -207,6 +207,7 @@ y            Price Range (R)
               return (
                 <TouchableOpacity
                   key={p.label}
+                  hitSlop={8}
                   onPress={() => {
                     setLocalMin(p.min ? String(p.min) : "");
                     setLocalMax(p.max ? String(p.max) : "");

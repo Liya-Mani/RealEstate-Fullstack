@@ -94,9 +94,9 @@ export default function ProfileScreen() {
             className="w-24 h-24 rounded-full mb-4"
           />
           <TouchableOpacity
-            onPress={handleUpdateProfileImage}
+            onPress={handleUpdateProfileImage} hitSlop={8}
             disabled={isUpdating}
-            className="absolute bottom-3 right-0 bg-blue-600 rounded-full p-2"
+            className="absolute bottom-3 right-0 bg-blue-600 rounded-full p-2.5"
           >
             {isUpdating ? (
               <ActivityIndicator size="small" color="white" />

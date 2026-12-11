@@ -115,7 +115,7 @@ export default function SearchScreen() {
               autoCapitalize="none"
             />
             {search.length > 0 && (
-              <TouchableOpacity onPress={() => setSearch("")}>
+              <TouchableOpacity onPress={() => setSearch("")} hitSlop={12}>
                 <Ionicons name="close-circle" size={18} color="#9CA3AF" />
               </TouchableOpacity>
             )}
@@ -158,7 +158,7 @@ export default function SearchScreen() {
                 <Text className="text-blue-700 text-xs font-semibold capitalize">
                   {type}
                 </Text>
-                <TouchableOpacity onPress={() => setType(null)}>
+                <TouchableOpacity onPress={() => setType(null)} hitSlop={10}>
                   <Ionicons name="close" size={12} color="#1D4ED8" />
                 </TouchableOpacity>
               </View>
@@ -171,7 +171,7 @@ export default function SearchScreen() {
                     ? "4+ beds"
                     : `${bedrooms} bed${bedrooms > 1 ? "s" : ""}`}
                 </Text>
-                <TouchableOpacity onPress={() => setBedrooms(null)}>
+                <TouchableOpacity onPress={() => setBedrooms(null)} hitSlop={10}>
                   <Ionicons name="close" size={12} color="#1D4ED8" />
                 </TouchableOpacity>
               </View>
@@ -186,6 +186,7 @@ export default function SearchScreen() {
                     : `Up to ${formatPrice(maxPrice!)}`}
                 </Text>
                 <TouchableOpacity
+                  hitSlop={10}
                   onPress={() => {
                     setMinPrice(null);
                     setMaxPrice(null);

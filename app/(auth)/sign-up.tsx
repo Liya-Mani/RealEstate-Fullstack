@@ -106,13 +106,13 @@ export default function SignUp(){
         </TouchableOpacity>
 
         <TouchableOpacity
-          onPress={() => signUp.verifications.sendEmailCode()}
+          onPress={() => signUp.verifications.sendEmailCode()} hitSlop={10}
           className="py-2"
         >
           <Text className="text-blue-600">I need a new code</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => signUp.reset()} className="py-2">
+        <TouchableOpacity onPress={() => signUp.reset()} hitSlop={10} className="py-2">
           <Text className="text-blue-600">Start over</Text>
         </TouchableOpacity>
       </View>

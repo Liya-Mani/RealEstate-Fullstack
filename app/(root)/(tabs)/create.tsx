@@ -344,7 +344,7 @@ export default function CreatePropertyScreen() {
                     </View>
                   )}
                   <TouchableOpacity
-                    onPress={() => handleRemoveImage(index)}
+                    onPress={() => handleRemoveImage(index)} hitSlop={12}
                     className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full items-center justify-center"
                   >
                     <Ionicons name="close" size={11} color="white" />
@@ -423,7 +423,7 @@ export default function CreatePropertyScreen() {
               {TYPES.map((t) => (
                 <TouchableOpacity
                   key={t}
-                  onPress={() => updateForm({ type: t })}
+                  onPress={() => updateForm({ type: t })} hitSlop={6}
                   className={`px-4 py-2 rounded-full border ${
                     form.type === t
                       ? "bg-blue-600 border-blue-600"
@@ -496,7 +496,7 @@ export default function CreatePropertyScreen() {
             <View className="flex-row items-center justify-between mb-1.5">
               <Text className={labelClass}>Coordinates</Text>
               <TouchableOpacity
-                onPress={handleDetectLocation}
+                onPress={handleDetectLocation} hitSlop={8}
                 disabled={detectingLocation}
                 className="flex-row items-center gap-1 bg-blue-50 px-3 py-1.5 rounded-full"
               >

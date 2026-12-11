@@ -88,7 +88,7 @@ export default function PropertyCard({
         <TouchableOpacity
           onPress={toggleSave}
           disabled={saveLoading}
-          className="w-10 items-center pt-3"
+          className="w-11 h-11 shrink-0 items-center justify-center"
         >
           <Ionicons
             name={isSaved ? "heart" : "heart-outline"}
