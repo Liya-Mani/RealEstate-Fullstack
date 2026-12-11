@@ -6,7 +6,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
-  ActivityIndicator,
   Alert,
   Dimensions,
   FlatList,
@@ -23,6 +22,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 import ImageViewing from "react-native-image-viewing";
 import { useSavedProperty } from "../../../hooks/useSavedProperty";
+import { PropertyDetailSkeleton } from "../../../components/Skeleton";
 import { formatPrice } from "../../../lib/utils";
 import { useSupabase } from "../../../hooks/useSupabase";
 
@@ -103,9 +103,9 @@ export default function PropertyDetailScreen() {
 
   if (loading) {
     return (
-      <View className="flex-1 items-center justify-center bg-white">
-        <ActivityIndicator size="large" color="#2563EB" />
-      </View>
+      <SafeAreaView className="flex-1 bg-white">
+        <PropertyDetailSkeleton />
+      </SafeAreaView>
     );
   }
 

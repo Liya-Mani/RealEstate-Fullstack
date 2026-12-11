@@ -4,7 +4,6 @@ import {
   TextInput,
   FlatList,
   TouchableOpacity,
-  ActivityIndicator,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -14,6 +13,7 @@ import { Property } from "../../../types";
 import { useFilterStore } from "../../../store/filterStore";
 import { formatPrice } from "../../../lib/utils";
 import PropertyCard from "../../../components/PropertyCard";
+import { PropertyCardSkeleton } from "../../../components/Skeleton";
 import FilterModal from "../../../components/FilterModal";
 import { useLocalSearchParams } from "expo-router";
 
@@ -223,7 +223,11 @@ export default function SearchScreen() {
               </Text>
             </View>
           ) : (
-            <ActivityIndicator size="large" color="#2563EB" className="py-20" />
+            <View>
+              {[0, 1, 2].map((i) => (
+                <PropertyCardSkeleton key={i} />
+              ))}
+            </View>
           )
         }
       />

@@ -17,6 +17,15 @@ export default function AuthRoutesLayout(){
     return <Redirect href="/(auth)/sign-in" />;
   }
 
-    return <Stack screenOptions={{ headerShown: false }} />;
+    return (
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          animation: "fade_from_bottom",
+          animationDuration: 350,
+          fullScreenGestureEnabled: true,
+        }}
+      />
+    );
  
 }

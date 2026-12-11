@@ -5,7 +5,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import {
-  ActivityIndicator,
   FlatList,
   Text,
   TouchableOpacity,
@@ -13,6 +12,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import PropertyCard from "../../../components/PropertyCard";
+import { PropertyCardSkeleton } from "../../../components/Skeleton";
 
 interface SavedProperty {
   id: string;
@@ -62,8 +62,10 @@ export default function SavedScreen() {
       </View>
 
       {loading ? (
-        <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color="#2563EB" />
+        <View className="px-5 pt-5">
+          {[0, 1, 2].map((i) => (
+            <PropertyCardSkeleton key={i} />
+          ))}
         </View>
       ) : (
         <FlatList

@@ -13,6 +13,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { ProfileSkeleton } from "../../../components/Skeleton";
 
 export default function ProfileScreen() {
   const { user, isLoaded } = useUser();
@@ -77,8 +78,8 @@ export default function ProfileScreen() {
 
   if (!isLoaded || !user) {
     return (
-      <SafeAreaView className="flex-1 bg-white items-center justify-center">
-        <ActivityIndicator size="large" color="#3B82F6" />
+      <SafeAreaView className="flex-1 bg-white">
+        <ProfileSkeleton />
       </SafeAreaView>
     );
   }

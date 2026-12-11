@@ -1,5 +1,9 @@
 import FeaturedCard from "../../../components/FeaturedCard";
 import PropertyCard from "../../../components/PropertyCard";
+import {
+  FeaturedCardSkeleton,
+  PropertyCardSkeleton,
+} from "../../../components/Skeleton";
 import { supabase } from "../../../lib/supabase";
 import { Property } from "../../../types";
 import { useUser } from "@clerk/expo";
@@ -7,7 +11,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import {
-  ActivityIndicator,
   FlatList,
   Image,
   Text,
@@ -107,11 +110,10 @@ export default function HomeScreen() {
               </Text>
 
               {loading ? (
-                <ActivityIndicator
-                  size="small"
-                  color="#2563EB"
-                  className="py-10"
-                />
+                <View className="flex-row pl-5">
+                  <FeaturedCardSkeleton />
+                  <FeaturedCardSkeleton />
+                </View>
               ) : (
                 <FlatList
                   data={featured}
@@ -136,11 +138,16 @@ export default function HomeScreen() {
           </View>
         )}
         ListEmptyComponent={
-          !loading ? (
+          loading ? (
+            <View className="px-5">
+              <PropertyCardSkeleton />
+              <PropertyCardSkeleton />
+            </View>
+          ) : (
             <View className="items-center py-10">
               <Text className="text-gray-400">No properties found</Text>
             </View>
-          ) : undefined
+          )
         }
       />
     </SafeAreaView>
