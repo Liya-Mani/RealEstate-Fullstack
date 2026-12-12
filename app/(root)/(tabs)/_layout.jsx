@@ -18,12 +18,16 @@ export default function Layout() {
           headerShown: false,
           tabBarActiveTintColor: '#2563EB',
           tabBarInactiveTintColor: '#9CA3AF',
-          // Custom paddingBottom overrides the bar's own inset padding,
+          // The bar's height defaults to a fixed 49 + inset and ignores
+          // paddingBottom when measuring, so height must grow by the same
+          // extra 16 or the padding just crushes the icon/label area.
+          // Custom paddingBottom also overrides the bar's inset padding,
           // so add the inset back plus breathing room above the gesture bar.
           tabBarStyle: {
             backgroundColor: '#fff',
             borderTopColor: '#F3F4F6',
-            paddingBottom: insets.bottom + 12,
+            height: 49 + insets.bottom + 16,
+            paddingBottom: insets.bottom + 16,
           },
         }}
       >
