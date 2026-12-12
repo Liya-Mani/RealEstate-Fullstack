@@ -104,7 +104,7 @@ export default function HomeScreen() {
             </TouchableOpacity>
 
             {/* Featured Section */}
-            <View className="mb-6">
+            <View className="mb-2">
               <Text className="text-gray-900 text-lg font-bold px-5 mb-4">
                 Featured
               </Text>
@@ -121,7 +121,12 @@ export default function HomeScreen() {
                   renderItem={({ item }) => <FeaturedCard property={item} />}
                   horizontal
                   showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={{ paddingHorizontal: 20 }}
+                  contentContainerStyle={{
+                    paddingHorizontal: 20,
+                    // Room inside the list so Android doesn't clip the
+                    // cards' elevation shadow at the list's bottom edge.
+                    paddingBottom: 16,
+                  }}
                 />
               )}
             </View>
