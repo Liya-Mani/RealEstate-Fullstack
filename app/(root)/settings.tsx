@@ -101,7 +101,17 @@ export default function SettingsScreen() {
         firstName: firstName.trim(),
         lastName: lastName.trim(),
       });
-      Alert.alert("Success", "Your name has been updated.");
+      const { data: synced, error: syncError } = await supabase
+        .from("users")
+        .update({ first_name: firstName.trim(), last_name: lastName.trim() })
+        .eq("clerk_id", user.id)
+        .select("clerk_id");
+      Alert.alert(
+        "Success",
+        syncError || !synced?.length
+          ? "Your name has been updated. It will finish syncing to your profile next time you open the app."
+          : "Your name has been updated."
+      );
     } catch (error) {
       Alert.alert(
         "Could not save name",
@@ -179,6 +189,26 @@ export default function SettingsScreen() {
     setPendingEmail(null);
   };
 
+  // Make an email primary in Clerk, then push it to the Supabase users row.
+  // Returns false if the Supabase sync didn't land (Clerk still changed).
+  const applyPrimaryEmail = async (emailId: string, emailAddress: string) => {
+    await user.update({ primaryEmailAddressId: emailId });
+    const { data: synced, error: syncError } = await supabase
+      .from("users")
+      .update({ email: emailAddress })
+      .eq("clerk_id", user.id)
+      .select("clerk_id");
+    return !syncError && !!synced?.length;
+  };
+
+  const primaryEmailAlert = (emailAddress: string, syncedOk: boolean) =>
+    Alert.alert(
+      "Success",
+      syncedOk
+        ? `Your primary email is now ${emailAddress}.`
+        : `Your primary email is now ${emailAddress}. It will finish syncing to your profile next time you open the app.`
+    );
+
   const handleSendEmailCode = async () => {
     const email = newEmailAddress.trim();
     if (!email.includes("@")) {
@@ -187,9 +217,31 @@ export default function SettingsScreen() {
     }
     setBusyEmail(true);
     try {
-      const created = await user.createEmailAddress({ email });
-      setPendingEmail(created);
-      await created.prepareVerification({ strategy: "email_code" });
+      const existing = user.emailAddresses.find(
+        (e) => e.emailAddress.toLowerCase() === email.toLowerCase()
+      );
+      if (existing?.id === user.primaryEmailAddressId) {
+        Alert.alert(
+          "Already your primary email",
+          "That is already the primary email on your account."
+        );
+        return;
+      }
+      if (existing?.verification?.status === "verified") {
+        // Already on the account (e.g. reverting to a previous email, which
+        // Clerk keeps as a secondary identifier) — creating it again fails
+        // with "already taken", so just make it primary again.
+        const syncedOk = await applyPrimaryEmail(
+          existing.id,
+          existing.emailAddress
+        );
+        resetEmailFlow();
+        primaryEmailAlert(existing.emailAddress, syncedOk);
+        return;
+      }
+      const pending = existing ?? (await user.createEmailAddress({ email }));
+      setPendingEmail(pending);
+      await pending.prepareVerification({ strategy: "email_code" });
       setEmailStep("verify");
     } catch (error) {
       Alert.alert(
@@ -206,10 +258,11 @@ export default function SettingsScreen() {
     setBusyEmail(true);
     try {
       await pendingEmail.attemptVerification({ code: emailCode.trim() });
-      await user.update({ primaryEmailAddressId: pendingEmail.id });
       const changedTo = pendingEmail.emailAddress;
+      const pendingId = pendingEmail.id;
       resetEmailFlow();
-      Alert.alert("Success", `Your primary email is now ${changedTo}.`);
+      const syncedOk = await applyPrimaryEmail(pendingId, changedTo);
+      primaryEmailAlert(changedTo, syncedOk);
     } catch (error) {
       Alert.alert(
         "Could not change email",
