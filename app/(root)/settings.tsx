@@ -1,7 +1,10 @@
 import MenuItem from "../../components/MenuItem";
-import { useUser } from "@clerk/expo";
+import { useSupabase } from "../../hooks/useSupabase";
+import { useAuth, useUser } from "@clerk/expo";
 import { Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
+import { File, Paths } from "expo-file-system";
+import * as Sharing from "expo-sharing";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
@@ -28,12 +31,15 @@ function errorMessage(error: unknown, fallback: string) {
   const clerkError = (
     error as { errors?: { message: string }[] } | null
   )?.errors?.[0]?.message;
-  return clerkError ?? fallback;
+  const plainError = (error as { message?: string } | null)?.message;
+  return clerkError ?? plainError ?? fallback;
 }
 
 export default function SettingsScreen() {
   const { user, isLoaded } = useUser();
+  const { signOut } = useAuth();
   const router = useRouter();
+  const supabase = useSupabase();
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -43,6 +49,17 @@ export default function SettingsScreen() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [savingPassword, setSavingPassword] = useState(false);
   const [removingPhoto, setRemovingPhoto] = useState(false);
+  const [newEmailAddress, setNewEmailAddress] = useState("");
+  const [emailCode, setEmailCode] = useState("");
+  const [emailStep, setEmailStep] = useState<"idle" | "enter" | "verify">(
+    "idle"
+  );
+  const [pendingEmail, setPendingEmail] = useState<Awaited<
+    ReturnType<NonNullable<typeof user>["createEmailAddress"]>
+  > | null>(null);
+  const [busyEmail, setBusyEmail] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [deletingAccount, setDeletingAccount] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -73,6 +90,9 @@ export default function SettingsScreen() {
     newPassword !== "" &&
     confirmPassword !== "" &&
     !savingPassword;
+  const primaryEmail =
+    user.emailAddresses.find((e) => e.id === user.primaryEmailAddressId)
+      ?.emailAddress ?? user.emailAddresses[0]?.emailAddress;
 
   const handleSaveName = async () => {
     setSavingName(true);
@@ -152,6 +172,177 @@ export default function SettingsScreen() {
     ]);
   };
 
+  const resetEmailFlow = () => {
+    setEmailStep("idle");
+    setNewEmailAddress("");
+    setEmailCode("");
+    setPendingEmail(null);
+  };
+
+  const handleSendEmailCode = async () => {
+    const email = newEmailAddress.trim();
+    if (!email.includes("@")) {
+      Alert.alert("Invalid email", "Please enter a valid email address.");
+      return;
+    }
+    setBusyEmail(true);
+    try {
+      const created = await user.createEmailAddress({ email });
+      setPendingEmail(created);
+      await created.prepareVerification({ strategy: "email_code" });
+      setEmailStep("verify");
+    } catch (error) {
+      Alert.alert(
+        "Could not send code",
+        errorMessage(error, "Please try again.")
+      );
+    } finally {
+      setBusyEmail(false);
+    }
+  };
+
+  const handleVerifyEmail = async () => {
+    if (!pendingEmail) return;
+    setBusyEmail(true);
+    try {
+      await pendingEmail.attemptVerification({ code: emailCode.trim() });
+      await user.update({ primaryEmailAddressId: pendingEmail.id });
+      const changedTo = pendingEmail.emailAddress;
+      resetEmailFlow();
+      Alert.alert("Success", `Your primary email is now ${changedTo}.`);
+    } catch (error) {
+      Alert.alert(
+        "Could not change email",
+        errorMessage(error, "Check the code and try again.")
+      );
+    } finally {
+      setBusyEmail(false);
+    }
+  };
+
+  const handleExportData = async () => {
+    if (exporting) return;
+    setExporting(true);
+    try {
+      const [{ data: profileRow }, { data: saved }] = await Promise.all([
+        supabase
+          .from("users")
+          .select("*")
+          .eq("clerk_id", user.id)
+          .maybeSingle(),
+        supabase
+          .from("saved_properties")
+          .select(
+            "property_id, created_at, property:properties(title, price, type, address, city)"
+          )
+          .eq("user_clerk_id", user.id),
+      ]);
+
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        account: {
+          id: user.id,
+          firstName: user.firstName,
+          lastName: user.lastName,
+          emailAddresses: user.emailAddresses.map((e) => e.emailAddress),
+          primaryEmailId: user.primaryEmailAddressId,
+          imageUrl: user.imageUrl,
+          createdAt: user.createdAt?.toISOString() ?? null,
+        },
+        profile: profileRow ?? null,
+        savedProperties: saved ?? [],
+      };
+
+      const file = new File(
+        Paths.cache,
+        `kribb-my-data-${Date.now()}.json`
+      );
+      file.create();
+      await file.write(JSON.stringify(payload, null, 2));
+
+      if (!(await Sharing.isAvailableAsync())) {
+        throw new Error("Sharing is not available on this device.");
+      }
+      await Sharing.shareAsync(file.uri, {
+        mimeType: "application/json",
+        dialogTitle: "Export my data",
+      });
+    } catch (error) {
+      Alert.alert(
+        "Could not export data",
+        errorMessage(error, "Please try again.")
+      );
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const handleConfirmDeleteAccount = async () => {
+    setDeletingAccount(true);
+    try {
+      // Bail out before deleting anything if Clerk self-delete is off.
+      if (!user.deleteSelfEnabled) {
+        Alert.alert(
+          "Deletion isn't enabled",
+          "Account deletion is not switched on yet. Please contact support and we'll delete your account manually."
+        );
+        return;
+      }
+
+      const { error: savedError } = await supabase
+        .from("saved_properties")
+        .delete()
+        .eq("user_clerk_id", user.id);
+      if (savedError) throw savedError;
+
+      // RLS can silently delete 0 rows, so verify the users row went.
+      const { data: existing } = await supabase
+        .from("users")
+        .select("clerk_id")
+        .eq("clerk_id", user.id)
+        .maybeSingle();
+      if (existing) {
+        const { data: deleted, error: userError } = await supabase
+          .from("users")
+          .delete()
+          .eq("clerk_id", user.id)
+          .select("clerk_id");
+        if (userError) throw userError;
+        if (!deleted?.length) {
+          throw new Error(
+            "We couldn't delete your profile data. Please try again or contact support."
+          );
+        }
+      }
+
+      await user.delete();
+      await signOut();
+      router.replace("/sign-in");
+    } catch (error) {
+      Alert.alert(
+        "Could not delete account",
+        errorMessage(error, "Please try again or contact support.")
+      );
+    } finally {
+      setDeletingAccount(false);
+    }
+  };
+
+  const handleDeleteAccount = () => {
+    Alert.alert(
+      "Delete your account?",
+      "This permanently deletes your account, profile and saved properties. Listings you posted will remain visible. This cannot be undone.",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Delete account",
+          style: "destructive",
+          onPress: handleConfirmDeleteAccount,
+        },
+      ]
+    );
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-gray-50">
       <ScrollView
@@ -205,9 +396,100 @@ export default function SettingsScreen() {
             )}
           </TouchableOpacity>
           <Text className="text-xs text-gray-400 mt-4 mb-1">EMAIL</Text>
-          <Text className="text-gray-700">
-            {user.emailAddresses[0]?.emailAddress}
-          </Text>
+          <Text className="text-gray-700">{primaryEmail}</Text>
+
+          {emailStep === "idle" && (
+            <TouchableOpacity
+              onPress={() => setEmailStep("enter")}
+              hitSlop={8}
+              className="py-2 mt-1 self-start"
+            >
+              <Text className="text-blue-600 font-semibold">Change email</Text>
+            </TouchableOpacity>
+          )}
+
+          {emailStep === "enter" && (
+            <>
+              <TextInput
+                className={`${inputClass} mt-4`}
+                value={newEmailAddress}
+                onChangeText={setNewEmailAddress}
+                placeholder="New email address"
+                placeholderTextColor="#9CA3AF"
+                keyboardType="email-address"
+                autoCapitalize="none"
+                autoCorrect={false}
+              />
+              <TouchableOpacity
+                onPress={handleSendEmailCode}
+                disabled={busyEmail || newEmailAddress.trim() === ""}
+                className={`rounded-xl py-3.5 items-center ${
+                  busyEmail || newEmailAddress.trim() === ""
+                    ? "bg-blue-300"
+                    : "bg-blue-600"
+                }`}
+              >
+                {busyEmail ? (
+                  <ActivityIndicator color="white" />
+                ) : (
+                  <Text className="text-white font-bold text-base">
+                    Send verification code
+                  </Text>
+                )}
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={resetEmailFlow}
+                disabled={busyEmail}
+                hitSlop={8}
+                className="py-2 mt-1 self-start"
+              >
+                <Text className="text-gray-500 font-semibold">Cancel</Text>
+              </TouchableOpacity>
+            </>
+          )}
+
+          {emailStep === "verify" && (
+            <>
+              <Text className="text-gray-500 text-sm mt-4 mb-3">
+                We sent a verification code to {newEmailAddress.trim()}.
+              </Text>
+              <TextInput
+                className={inputClass}
+                value={emailCode}
+                onChangeText={setEmailCode}
+                placeholder="Verification code"
+                placeholderTextColor="#9CA3AF"
+                keyboardType="number-pad"
+                autoCapitalize="none"
+                autoCorrect={false}
+              />
+              <TouchableOpacity
+                onPress={handleVerifyEmail}
+                disabled={busyEmail || emailCode.trim() === ""}
+                className={`rounded-xl py-3.5 items-center ${
+                  busyEmail || emailCode.trim() === ""
+                    ? "bg-blue-300"
+                    : "bg-blue-600"
+                }`}
+              >
+                {busyEmail ? (
+                  <ActivityIndicator color="white" />
+                ) : (
+                  <Text className="text-white font-bold text-base">
+                    Verify &amp; change email
+                  </Text>
+                )}
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={resetEmailFlow}
+                disabled={busyEmail}
+                hitSlop={8}
+                className="py-2 mt-1 self-start"
+              >
+                <Text className="text-gray-500 font-semibold">Cancel</Text>
+              </TouchableOpacity>
+            </>
+          )}
         </View>
 
         {/* Security */}
@@ -294,8 +576,16 @@ export default function SettingsScreen() {
           )}
         </View>
 
+        {/* Data */}
+        <Text className={sectionClass}>Data</Text>
+        <MenuItem
+          icon="download-outline"
+          label={exporting ? "Preparing your data…" : "Export my data"}
+          onPress={exporting ? undefined : handleExportData}
+        />
+
         {/* Support */}
-        <Text className={sectionClass}>Support</Text>
+        <Text className={`${sectionClass} mt-6`}>Support</Text>
         <MenuItem
           icon="help-circle-outline"
           label="Help & Support"
@@ -311,6 +601,22 @@ export default function SettingsScreen() {
           <Text className="text-gray-700 font-medium text-base">Version</Text>
           <Text className="text-gray-400">{VERSION}</Text>
         </View>
+
+        <TouchableOpacity
+          onPress={handleDeleteAccount}
+          disabled={deletingAccount}
+          className={`rounded-xl py-4 items-center mt-6 ${
+            deletingAccount ? "bg-red-300" : "bg-red-600"
+          }`}
+        >
+          {deletingAccount ? (
+            <ActivityIndicator color="white" />
+          ) : (
+            <Text className="text-white font-bold text-base">
+              Delete account
+            </Text>
+          )}
+        </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
   );
